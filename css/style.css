@@ -1,0 +1,527 @@
+/* =========================================================
+   ECB INSTALADORA - CSS
+   - Tema escuro por padrão + botão para modo claro
+   - Responsivo (celular pronto)
+   - Hover neon nas imagens da galeria
+========================================================= */
+
+/* Reset básico */
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, Arial, sans-serif;
+  line-height: 1.6;
+  background: var(--bg-main);
+  color: var(--text-main);
+}
+img { max-width: 100%; display: block; }
+a { color: inherit; text-decoration: none; }
+ul { margin: 0; padding-left: 18px; }
+
+.srOnly{
+  position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);border:0;
+}
+
+/* ---------------------------------------------------------
+   VARIÁVEIS (Tema escuro)
+   Se você quiser ajustar a paleta, edite aqui.
+--------------------------------------------------------- */
+:root{
+  --container: 1100px;
+  --radius: 16px;
+
+  --shadow: 0 14px 35px rgba(0,0,0,.55);
+  --border: 1px solid rgba(255,255,255,.10);
+
+  --bg-main: #0B0B0B;
+  --bg-alt:  #111111;
+  --bg-card: #1C1C1C;
+
+  --text-main: #FFFFFF;
+  --text-muted:#D1D1D1;
+  --text-soft: #A0A0A0;
+
+  /* Dourado (marca) */
+  --gold-light:#FFD966;
+  --gold-main: #F5C542;
+  --gold-strong:#E6B800;
+
+  /* Neon (hover) */
+  --neon: rgba(245,197,66,.65);
+  --neon2: rgba(14,165,233,.35);
+}
+
+/* ---------------------------------------------------------
+   VARIÁVEIS (Tema claro)
+   Quando o body tiver data-theme="light", usamos estes valores.
+--------------------------------------------------------- */
+body[data-theme="light"]{
+  --bg-main: #F7F7F7;
+  --bg-alt:  #FFFFFF;
+  --bg-card: #FFFFFF;
+
+  --text-main: #0B0B0B;
+  --text-muted:#2C2C2C;
+  --text-soft: #555;
+
+  --border: 1px solid rgba(0,0,0,.10);
+
+  --shadow: 0 12px 30px rgba(0,0,0,.10);
+
+  --neon: rgba(245,197,66,.55);
+  --neon2: rgba(14,165,233,.25);
+}
+
+.container{
+  width: min(var(--container), calc(100% - 32px));
+  margin: 0 auto;
+}
+
+.muted{ color: var(--text-muted); }
+.link{ color: var(--gold-strong); text-decoration: underline; }
+
+/* ---------------------------------------------------------
+   HEADER / NAV
+--------------------------------------------------------- */
+.header{
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: color-mix(in srgb, var(--bg-main) 88%, transparent);
+  backdrop-filter: blur(10px);
+  border-bottom: var(--border);
+}
+.header__wrap{
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 0;
+  gap: 14px;
+}
+
+.brand{
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 220px;
+}
+.brand__logo{
+  width: 48px;
+  height: 48px;
+  object-fit: contain; /* evita distorção */
+}
+.brand__text{
+  display: flex;
+  flex-direction: column;
+  line-height: 1.15;
+}
+.brand__text span{
+  font-size: 12px;
+  color: var(--text-soft);
+}
+
+/* Ações do header (botão tema + menu mobile) */
+.header__actions{
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* Botão do tema */
+.iconBtn{
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 999px;
+  border: var(--border);
+  background: color-mix(in srgb, var(--bg-card) 92%, transparent);
+  cursor: pointer;
+}
+.iconBtn__dot{
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, var(--gold-light), var(--gold-main), var(--gold-strong));
+}
+.iconBtn__text{
+  font-weight: 700;
+  font-size: 13px;
+}
+
+/* NAV (desktop) */
+.nav{
+  display: flex;
+  gap: 14px;
+  align-items: center;
+}
+.nav a{
+  padding: 10px 12px;
+  border-radius: 999px;
+  color: var(--text-muted);
+}
+.nav a:hover{
+  background: color-mix(in srgb, var(--text-main) 8%, transparent);
+}
+.nav__cta{
+  /* CTA não deve parecer "selecionado" o tempo todo.
+     Mantém destaque sutil e vira "forte" só no hover/active. */
+  border: 1px solid rgba(245,197,66,.35);
+  color: var(--text-muted);
+  background: rgba(245,197,66,.04);
+  font-weight: 700;
+}
+
+
+/* Link ativo (scrollspy) */
+.nav a.active{
+  color: var(--gold-main);
+  background: rgba(245,197,66,.10);
+  border: 1px solid rgba(245,197,66,.25);
+}
+.nav__cta:hover{
+  color: #000;
+  background: linear-gradient(135deg, var(--gold-light), var(--gold-main), var(--gold-strong));
+  border: none;
+}
+/* Botão do menu (mobile) */
+.menuBtn{
+  display: none;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  border: var(--border);
+  background: color-mix(in srgb, var(--bg-card) 92%, transparent);
+  cursor: pointer;
+}
+.menuBtn span{
+  display: block;
+  height: 2px;
+  background: var(--text-main);
+  margin: 6px 10px;
+  border-radius: 10px;
+}
+
+/* ---------------------------------------------------------
+   HERO
+--------------------------------------------------------- */
+.hero{
+  padding: 70px 0 40px;
+}
+
+/* Fundo sutil no início (mais moderno) */
+.hero{
+  position: relative;
+  overflow: hidden;
+}
+.hero::before{
+  content:"";
+  position:absolute;
+  inset:-120px -120px auto -120px;
+  height: 420px;
+  background:
+    radial-gradient(closest-side, rgba(245,197,66,.16), transparent 70%),
+    radial-gradient(closest-side, rgba(14,165,233,.10), transparent 70%);
+  filter: blur(6px);
+  pointer-events:none;
+  z-index:0;
+}
+.hero__grid{ position: relative; z-index: 1; }
+
+.hero__grid{
+  display: grid;
+  grid-template-columns: 1.1fr .9fr;
+  gap: 34px;
+  align-items: center;
+}
+.hero__text h1{
+  margin: 0 0 14px;
+  font-size: clamp(30px, 3.8vw, 48px);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+.accent{
+  background: linear-gradient(90deg, var(--gold-light), var(--gold-main));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.hero__text p{
+  margin: 0 0 18px;
+  color: var(--text-muted);
+}
+.hero__actions{
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+.hero__badges{
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.hero__media img{
+  border-radius: var(--radius);
+  border: var(--border);
+  box-shadow: var(--shadow);
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+
+  transition: transform .18s ease, box-shadow .18s ease, filter .18s ease;
+}
+.hero__media img:hover{
+  box-shadow: 0 0 0 1px rgba(245,197,66,.20), 0 0 22px rgba(245,197,66,.35), 0 0 48px rgba(14,165,233,.18);
+  transform: translateY(-2px) scale(1.01);
+  filter: saturate(1.05);
+}
+
+
+/* ---------------------------------------------------------
+   BOTÕES / BADGES
+--------------------------------------------------------- */
+.btn{
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 12px 18px;
+  border-radius: 999px;
+  font-weight: 800;
+  border: var(--border);
+  transition: transform .15s ease, filter .15s ease, background .15s ease, box-shadow .15s ease;
+}
+.btn:hover{ transform: translateY(-1px); }
+
+.btn--primary{
+  background: linear-gradient(135deg, var(--gold-light), var(--gold-main), var(--gold-strong));
+  color: #000;
+  border: none;
+  box-shadow: 0 10px 26px rgba(245,197,66,.18);
+}
+.btn--primary:hover{ filter: brightness(1.05); }
+
+.btn--ghost{
+  background: transparent;
+  border: 1px solid color-mix(in srgb, var(--gold-main) 70%, transparent);
+  color: var(--gold-strong);
+}
+
+.btn--full{ width: 100%; }
+
+.badge{
+  display: inline-flex;
+  padding: 6px 10px;
+  border-radius: 999px;
+  border: var(--border);
+  background: color-mix(in srgb, var(--bg-card) 88%, transparent);
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+/* ---------------------------------------------------------
+   SEÇÕES
+--------------------------------------------------------- */
+.section{ padding: 60px 0; }
+.section--alt{
+  background: var(--bg-alt);
+  border-top: var(--border);
+  border-bottom: var(--border);
+}
+.section__head{
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 18px;
+}
+.section__head h2{
+  margin: 0;
+  font-size: 26px;
+  color: var(--gold-strong);
+}
+.section__head p{
+  margin: 0;
+  color: var(--text-muted);
+  max-width: 560px;
+}
+
+/* ---------------------------------------------------------
+   CARDS / SERVICES
+--------------------------------------------------------- */
+.cards{
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+}
+.card{
+  background: var(--bg-card);
+  border: var(--border);
+  border-radius: var(--radius);
+  padding: 18px;
+  box-shadow: var(--shadow);
+}
+.card h3{ margin: 0 0 10px; }
+.list li{ margin: 6px 0; }
+
+.services{
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+}
+.service{
+  background: var(--bg-card);
+  border: var(--border);
+  border-radius: var(--radius);
+  padding: 16px;
+  box-shadow: var(--shadow);
+}
+.service h3{ margin: 0 0 8px; }
+.service p{ margin: 0; color: var(--text-muted); }
+
+/* CTA Box */
+.ctaBox{
+  margin-top: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 18px;
+  border-radius: var(--radius);
+  border: 1px solid color-mix(in srgb, var(--gold-main) 22%, transparent);
+  background: color-mix(in srgb, var(--gold-main) 7%, transparent);
+}
+
+/* ---------------------------------------------------------
+   GALERIA + HOVER NEON
+--------------------------------------------------------- */
+.gallery{
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+}
+.gallery__item{
+  margin: 0;
+  border-radius: var(--radius);
+  overflow: hidden;
+  border: var(--border);
+  box-shadow: var(--shadow);
+  background: var(--bg-card);
+  transform: translateZ(0);
+}
+.gallery__item img{
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+  transition: transform .22s ease;
+}
+
+/* Hover neon (pedido do usuário) */
+.neonHover{
+  position: relative;
+  transition: box-shadow .22s ease, transform .22s ease;
+}
+.neonHover:hover{
+  transform: translateY(-2px);
+  box-shadow:
+    0 0 0 1px var(--neon),
+    0 0 22px 2px var(--neon),
+    0 0 36px 6px var(--neon2);
+}
+.neonHover:hover img{
+  transform: scale(1.03);
+}
+
+/* ---------------------------------------------------------
+   CONTATO + FOOTER
+--------------------------------------------------------- */
+.contact{
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+}
+
+.footer{
+  padding: 26px 0;
+  border-top: var(--border);
+}
+.footer__wrap{
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.toTop{
+  color: var(--gold-strong);
+  text-decoration: underline;
+}
+
+/* ---------------------------------------------------------
+   RESPONSIVO (CELULAR)
+--------------------------------------------------------- */
+@media (max-width: 980px){
+  .hero__grid{ grid-template-columns: 1fr; }
+  .cards{ grid-template-columns: 1fr; }
+  .services{ grid-template-columns: 1fr 1fr; }
+  .gallery{ grid-template-columns: 1fr 1fr; }
+  .contact{ grid-template-columns: 1fr 1fr; }
+  .section__head{ flex-direction: column; align-items: flex-start; }
+}
+
+@media (max-width: 720px){
+  .menuBtn{ display: inline-block; }
+
+  /* NAV vira painel flutuante no mobile */
+  .nav{
+    position: fixed;
+    inset: 78px 16px auto 16px;
+    display: none;
+    flex-direction: column;
+    gap: 8px;
+    padding: 12px;
+    background: color-mix(in srgb, var(--bg-alt) 92%, transparent);
+    border: var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+  }
+  .nav.isOpen{ display: flex; }
+  .nav a{ width: 100%; }
+
+  .services{ grid-template-columns: 1fr; }
+  .gallery{ grid-template-columns: 1fr; }
+  .contact{ grid-template-columns: 1fr; }
+  .ctaBox{ flex-direction: column; align-items: stretch; }
+  .iconBtn__text{ display:none; } /* no mobile, deixa só o pontinho */
+}
+/* ==========
+  Micro-interações (mais moderno)
+========== */
+.card, .service, .gallery__item{
+  transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+}
+.card:hover, .service:hover{
+  transform: translateY(-2px);
+  border-color: rgba(245,197,66,.18);
+  box-shadow: 0 0 0 1px rgba(245,197,66,.10), var(--shadow);
+}
+
+/* Hover neon nas imagens (galeria) */
+.gallery__item img{
+  transition: transform .18s ease, filter .18s ease;
+}
+.gallery__item:hover{
+  box-shadow: 0 0 0 1px rgba(245,197,66,.22), 0 0 18px rgba(245,197,66,.28), 0 0 38px rgba(14,165,233,.16);
+}
+.gallery__item:hover img{
+  transform: scale(1.02);
+  filter: contrast(1.05) saturate(1.05);
+}
+
+/* Respeitar acessibilidade */
+@media (prefers-reduced-motion: reduce){
+  *{ transition: none !important; }
+  html{ scroll-behavior: auto; }
+}
+
+

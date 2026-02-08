@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <!-- =========================================================
+    ECB INSTALADORA (SITE INSTITUCIONAL - FRONT-END PURO)
+    Você só precisa atualizar contatos e, se quiser, textos/imagens.
+  ========================================================== -->
+
+  <title>ECB Instaladora • Elétrica, Hidráulica e Segurança</title>
+  <meta name="description" content="ECB Instaladora – elétrica, hidráulica, alarmes, CFTV, rede, incêndio e manutenção." />
+
+  <!-- Favicon (ícone já pronto que você enviou/modificou) -->
+  <link rel="icon" type="image/png" sizes="32x32" href="./img/favicon.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="./img/favicon.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./img/favicon.png" />
+
+  <link rel="stylesheet" href="./css/style.css" />
+</head>
+
+<body>
+  <!-- HEADER / TOPO -->
+  <header class="header" id="topo">
+    <div class="container header__wrap">
+      <a class="brand" href="#topo" aria-label="Voltar ao topo">
+        <!-- LOGO (site) - pode trocar o arquivo mantendo o nome -->
+        <img class="brand__logo" src="./img/logo-ecb.png" alt="ECB Instaladora" />
+        <div class="brand__text">
+          <strong>ECB INSTALADORA</strong>
+          <span>Elétrica • Hidráulica • Segurança</span>
+        </div>
+      </a>
+
+      <div class="header__actions">
+        <!-- Botão: alternar tema (claro/escuro) -->
+        <button class="iconBtn" id="themeBtn" type="button" aria-label="Alternar tema">
+          <span class="iconBtn__dot"></span>
+          <span class="iconBtn__text" id="themeLabel">Modo claro</span>
+        </button>
+
+        <!-- Menu mobile -->
+        <button class="menuBtn" id="menuBtn" aria-expanded="false" aria-controls="nav">
+          <span></span><span></span><span></span>
+          <span class="srOnly">Abrir menu</span>
+        </button>
+      </div>
+
+      <nav class="nav" id="nav">
+        <a href="#sobre">Sobre</a>
+        <a href="#servicos">Serviços</a>
+        <a href="#galeria">Trabalhos</a>
+        <a href="#contato" class="nav__cta">Contato</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero">
+      <div class="container hero__grid">
+        <div class="hero__text">
+          <h1>
+            Instalações e manutenção
+            <span class="accent">com qualidade e segurança</span>
+          </h1>
+
+          <p>
+            Atuamos com elétrica, hidráulica, CFTV, alarmes, rede, sistemas de incêndio e manutenção.
+            Atendimento ágil e serviço bem-feito do início ao fim.
+          </p>
+
+          <div class="hero__actions">
+            <!-- ======================================================
+              CONTATOS: Você só precisa trocar esses links depois :)
+              - WhatsApp: troque o número em wa.me
+              - Telefone: troque o número no tel:
+              - E-mail: troque no mailto:
+            ======================================================= -->
+            <a class="btn btn--primary" href="https://wa.me/5554991255680" target="_blank" rel="noreferrer">
+              Falar no WhatsApp
+            </a>
+            <a class="btn btn--ghost" href="#contato">Ver contatos</a>
+          </div>
+
+          <div class="hero__badges">
+            <span class="badge">Orçamento</span>
+            <span class="badge">Atendimento Rápido</span>
+            <span class="badge">Garantia</span>
+          </div>
+        </div>
+
+        <div class="hero__media">
+          <!-- Imagem principal (hero) -->
+          <img src="./img/hero.png" alt="Equipe trabalhando - ECB Instaladora" />
+        </div>
+      </div>
+    </section>
+
+    <!-- SOBRE -->
+    <section class="section" id="sobre">
+      <div class="container">
+        <div class="section__head">
+          <h2>Sobre</h2>
+          <p>
+            Empresa focada em soluções completas: instalação, manutenção e melhorias com padrão e organização.
+          </p>
+        </div>
+
+        <div class="cards">
+          <article class="card">
+            <h3>Quem somos</h3>
+            <p>
+              A <strong>ECB Instaladora</strong> atende residências e empresas, executando serviços com segurança,
+              capricho e compromisso com o resultado.
+            </p>
+          </article>
+
+          <article class="card">
+            <h3>Como trabalhamos</h3>
+            <p>
+              Orçamento → alinhamento → execução → testes → entrega. Tudo com transparência e comunicação clara.
+            </p>
+          </article>
+
+          <article class="card">
+            <h3>Áreas de atuação</h3>
+            <ul class="list">
+              <li>Elétrica e manutenção</li>
+              <li>Hidráulica</li>
+              <li>CFTV e alarmes</li>
+              <li>Rede e cabeamento</li>
+              <li>Sistemas de incêndio</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- SERVIÇOS -->
+    <section class="section section--alt" id="servicos">
+      <div class="container">
+        <div class="section__head">
+          <h2>Serviços</h2>
+        </div>
+
+        <div class="services">
+          <!-- Serviço 1 -->
+          <div class="service">
+            <h3>Elétrica</h3>
+            <p>Instalações e manutenção elétrica residencial e comercial.</p>
+          </div>
+
+          <!-- Serviço 2 -->
+          <div class="service">
+            <h3>Hidráulica</h3>
+            <p>Reparos, instalações e manutenção hidráulica em geral.</p>
+          </div>
+
+          <!-- Serviço 3 -->
+          <div class="service">
+            <h3>Alarmes</h3>
+            <p>Instalação e manutenção de sistemas de alarme.</p>
+          </div>
+
+          <!-- Serviço 4 -->
+          <div class="service">
+            <h3>CFTV</h3>
+            <p>Instalação de câmeras de segurança e monitoramento.</p>
+          </div>
+
+          <!-- Serviço 5 -->
+          <div class="service">
+            <h3>Rede</h3>
+            <p>Estruturação de rede, pontos e cabeamento.</p>
+          </div>
+
+          <!-- Serviço 6 -->
+          <div class="service">
+            <h3>Alarme de Incêndio</h3>
+            <p>Sistemas de detecção e prevenção, instalação e manutenção.</p>
+          </div>
+
+          <!-- Serviço 7 -->
+          <div class="service">
+            <h3>Manutenção</h3>
+            <p>Manutenção preventiva e corretiva em instalações e equipamentos.</p>
+          </div>
+        </div>
+
+        <div class="ctaBox">
+          <div>
+            <h3>Precisa de orçamento?</h3>
+            <p>Chame no WhatsApp e descreva o que você precisa. Respondemos o quanto antes.</p>
+          </div>
+          <a class="btn btn--primary" href="https://wa.me/5554991255680" target="_blank" rel="noreferrer">
+            Solicitar orçamento
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- GALERIA / TRABALHOS -->
+    <section class="section" id="galeria">
+      <div class="container">
+        <div class="section__head">
+          <h2>Trabalhos</h2>
+        </div>
+
+        <div class="gallery">
+          <!-- Troque as imagens na pasta /img mantendo os nomes -->
+          <figure class="gallery__item neonHover"><img src="./img/eletrica.jpg" alt="Elétrica" loading="lazy" /></figure>
+          <figure class="gallery__item neonHover"><img src="./img/hidraulica.jpg" alt="Hidráulica" loading="lazy" /></figure>
+          <figure class="gallery__item neonHover"><img src="./img/alarme.jpg" alt="Alarmes" loading="lazy" /></figure>
+          <figure class="gallery__item neonHover"><img src="./img/cftv.jpg" alt="CFTV" loading="lazy" /></figure>
+          <figure class="gallery__item neonHover"><img src="./img/rede.jpg" alt="Rede" loading="lazy" /></figure>
+          <figure class="gallery__item neonHover"><img src="./img/incendio.jpg" alt="Alarme de incêndio" loading="lazy" /></figure>
+          <figure class="gallery__item neonHover"><img src="./img/manutencao.jpg" alt="Manutenção" loading="lazy" /></figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTATO -->
+    <section class="section section--alt" id="contato">
+      <div class="container">
+        <div class="section__head">
+          <h2>Contato</h2>
+        </div>
+
+        <div class="contact">
+          <div class="card">
+            <h3>WhatsApp</h3>
+            <p class="muted">Atendimento: seg–sex, 08:00–18:00.</p>
+            <a class="btn btn--primary btn--full" href="https://wa.me/5554991255680" target="_blank" rel="noreferrer">
+              Abrir WhatsApp
+            </a>
+          </div>
+
+          <div class="card">
+            <h3>Telefone</h3>
+            <p class="muted">Clique para ligar:</p>
+            <a class="btn btn--ghost btn--full" href="tel:+5554991255680">Ligar</a>
+          </div>
+
+          <div class="card">
+            <h3>E-mail</h3>
+            <p><a class="link"  href="https://mail.google.com/mail/?view=cm&fs=1&to=ecbinstalacoes@gmail.com">ecbinstalacoes@gmail.com</a></p>
+            <p class="muted">Resposta em até 24h úteis.</p>
+          </div>
+
+          <div class="card">
+            <h3>Cidade</h3>
+            <p>Passo Fundo • RS</p>
+            <p class="muted">Atendimento na região e arredores.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+      <div class="container footer__wrap">
+        <div>
+          <strong>ECB INSTALADORA</strong>
+          <p class="muted">© <span id="year"></span> • Todos os direitos reservados.</p>
+        </div>
+        <a class="toTop" href="#topo">Voltar ao topo ↑</a>
+      </div>
+    </footer>
+  </main>
+
+  <script src="./js/script.js"></script>
+</body>
+</html>
